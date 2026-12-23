@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腰腿強化 30 分鐘</title>
+<meta name="description" content="約三十分鐘的皮拉提斯與伸展課表：強化核心、臀部與下肢，自動倒數、語音與提示音。">
+<meta name="theme-color" content="#1f6f6b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：單欄、手機優先；深松綠墨色配礦物灰綠底，珊瑚色只標示「出力／伸展的部位」與警示 */
+:root{--bg:#eef2ef;--surface:#fff;--ink:#1d2f2b;--muted:#586a65;--accent:#1f6f6b;--on-accent:#fff;--hot:#e2603f;--line:#d3dcd7;--limb:#2c5a55;--far:#a3b8b1;
+--display:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111e1c;--surface:#1a2a27;--ink:#e6efec;--muted:#9bb0a9;--accent:#5fc2b8;--on-accent:#0c1a18;--hot:#ff8a66;--line:#2c403c;--limb:#a9d6cf;--far:#4b655f}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.3}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 120px;display:flex;flex-direction:column;gap:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header h1{font-size:34px}
+header p{margin:6px 0 0;color:var(--muted)}
+.segs{display:flex;gap:4px;margin-top:16px}
+.segs div{min-width:0;border-top:6px solid var(--accent);padding-top:6px;font-size:13px;line-height:1.35;color:var(--muted)}
+.segs b{display:block;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.segs div:nth-child(even){border-color:var(--limb)}
+#log{font-weight:700;color:var(--accent)}
+.safe{background:var(--surface);border-left:6px solid var(--hot);border-radius:10px;padding:14px 16px;font-size:17px}
+.safe b{color:var(--hot)}
+
+.seg-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.seg-h h2{font-size:24px}
+.seg-h span{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.list{display:flex;flex-direction:column;gap:8px}
+details{background:var(--surface);border-radius:14px}
+summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:20px}
+summary span{color:var(--muted);font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.body{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.fig{background:var(--bg);border-radius:14px;width:100%;display:block}
+.fig path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .far{stroke:var(--far);stroke-width:12}
+.fig .near{stroke:var(--limb);stroke-width:12}
+.fig .torso{stroke:var(--limb);stroke-width:18}
+.fig .head{fill:var(--limb)}
+.fig .prop{stroke:var(--far);stroke-width:5}
+.fig .mat{fill:var(--accent);opacity:.35}
+.fig .spot{fill:var(--hot);opacity:.5;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.2}}
+.body ol{margin:0;padding-left:1.4em}
+.body h3{font-family:var(--body);font-size:15px;color:var(--muted);font-weight:700}
+.body .why{margin:0;color:var(--muted)}
+.body .warn{margin:0;border-top:1px dashed var(--line);padding-top:10px}
+.body .warn b{color:var(--hot)}
+.legend{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:50%;background:var(--hot);opacity:.5}
+.from{background:none;border:1.5px solid var(--accent);color:var(--accent);border-radius:12px;padding:8px;font-weight:700}
+
+.startbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;background:linear-gradient(transparent,var(--bg) 35%);display:flex;justify-content:center}
+.big{background:var(--accent);color:var(--on-accent);border:0;border-radius:16px;font-size:22px;font-weight:700;padding:14px 20px;width:100%;max-width:608px}
+
+#player{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;overflow:auto}
+#player.on{display:flex}
+.pin{max-width:640px;width:100%;margin:0 auto;padding:12px 16px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bar{display:flex;align-items:center;gap:10px}
+.bar button{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:6px 14px;font-size:16px;font-weight:500}
+.bar .count{flex:1;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+#pname{font-size:30px;text-align:center}
+.clock{display:flex;align-items:center;justify-content:center;gap:18px}
+.ring{width:124px;height:124px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:var(--line)}
+.ring .fg{stroke:var(--accent);stroke-linecap:round}
+.ring.hold .fg{stroke:var(--hot)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:700;font-variant-numeric:tabular-nums}
+.cue{min-width:0}
+#pcue{font-family:var(--display);font-size:34px;line-height:1.2}
+#psub{color:var(--muted);font-variant-numeric:tabular-nums}
+#ptip{margin:0;text-align:center;font-size:17px}
+#pnext,#novoice{margin:0;text-align:center;font-size:15px;color:var(--muted)}
+#novoice{color:var(--hot);display:none}
+.ctl{display:flex;gap:10px;margin-top:auto}
+.ctl button{flex:1;border-radius:16px;padding:14px 4px;font-size:19px;font-weight:700;background:var(--surface);border:1.5px solid var(--line)}
+.ctl #pp{flex:1.6;background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#done{display:none;flex-direction:column;gap:16px;align-items:center;text-align:center;margin:auto 0}
+#done h2{font-size:36px}
+#player.fin #done{display:flex}
+#player.fin .live{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>腰腿強化 30 分鐘</h1>
+  <p>針對久站、走路後臀腿痠麻設計。<span id="total"></span></p>
+  <div class="segs" id="segs" aria-label="五個段落的時間"></div>
+  <p id="log"></p>
+</header>
+<div class="safe"><b>先看這裡：</b>動作中如果麻痛往腿下竄，或比平常更痛，就停下來休息。這套動作請先給復健科醫師或治療師看過。</div>
+<main id="cards" style="display:flex;flex-direction:column;gap:24px"></main>
+</div>
+<div class="startbar"><button class="big" id="start">開始練習</button></div>
+
+<div id="player" role="dialog" aria-label="練習中">
+  <div class="pin">
+    <div class="bar">
+      <button id="quit">結束</button>
+      <div class="count" id="pcount"></div>
+      <button id="voice" aria-pressed="true">聲音 開</button>
+    </div>
+    <div class="prog"><i id="pbar"></i></div>
+    <h2 id="pname" class="live"></h2>
+    <div id="pfig" class="live"></div>
+    <div class="clock live">
+      <div class="ring" id="ring"><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><span id="psec"></span></div>
+      <div class="cue"><div id="pcue"></div><div id="psub"></div></div>
+    </div>
+    <p id="ptip" class="live"></p>
+    <p id="pnext" class="live"></p>
+    <p id="novoice" class="live">這個瀏覽器沒有中文語音，只有提示音。</p>
+    <div class="ctl live">
+      <button id="prev">上一個</button>
+      <button id="pp">開始</button>
+      <button id="next">下一個</button>
+    </div>
+    <div id="done">
+      <h2>做完了，辛苦了</h2>
+      <p id="donemsg" style="margin:0"></p>
+      <button class="big" id="back">回到動作列表</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// 姿勢以關節座標表示：A 是起始、B 是完成（B2 是左右交替的另一邊），畫面在兩者之間補間
+const LIE={head:[48,150],sh:[74,156],mid:[128,157],hip:[150,157],el:[104,163],ha:[134,163],kn:[196,112],ft:[226,160],kn2:[190,114],ft2:[220,160]};
+const TT=Object.assign({},LIE,{kn:[162,104],ft:[208,104],kn2:[158,106],ft2:[204,106]});
+const QUAD={head:[68,98],sh:[90,108],mid:[125,106],hip:[160,108],el:[90,134],ha:[90,160],kn:[160,160],ft:[206,162]};
+const SIDE={head:[46,150],sh:[74,154],mid:[112,154],hip:[150,154],el:[100,150],ha:[112,162],kn:[200,150],ft:[234,154],kn2:[200,160],ft2:[234,162]};
+const STAND={head:[150,36],sh:[150,62],mid:[150,88],hip:[150,114],el:[164,88],ha:[187,95],kn:[150,141],ft:[150,166]};
+const P=(base,o)=>Object.assign({},base,o);
+const MAT='<rect class="mat" x="30" y="168" width="216" height="6" rx="3"/>';
+const CHAIR='<path class="prop" d="M30 173H250M190 92V172M190 130H224V172"/>';
+const SEAT='<path class="prop" d="M30 173H250M96 78V172M96 128H140V172"/>';
+const REST=MAT+'<path class="prop" d="M184 126H242M192 126V168M236 126V168"/>';
+const R=(reps,hold,rest,cueHold,cueRest,sides)=>({mode:'reps',reps,hold,rest,cueHold,cueRest,sides});
+const H=(sides,sec,gap,gapS)=>({mode:'hold',sides,sec,gap,gapS});
+const EX=[
+ // ── 暖身
+ {seg:'暖身',name:'腹式呼吸',dose:'1 分鐘',...H(['慢慢呼吸'],60),
+  why:'先讓腰背和肚子放鬆，也練習等一下每個動作都會用到的呼吸方式。',
+  steps:['仰躺、雙膝彎曲，雙手放在肚子上。','鼻子吸氣，讓肚子慢慢鼓起來。','嘴巴慢慢吐氣，肚子自然往下沉。'],
+  warn:'肩膀放鬆，不要聳肩用力吸。',tip:'吸氣肚子鼓起，吐氣肚子下沉',prop:MAT,spot:[122,146],
+  A:P(LIE,{mid:[118,158],el:[108,150],ha:[128,144]}),B:P(LIE,{mid:[118,144],el:[108,148],ha:[128,140]})},
+ {seg:'暖身',name:'骨盆後傾',dose:'8 下・每下停 5 秒',...R(8,5,3,'腰貼地','放鬆'),
+  why:'把腰椎輕輕壓平，神經通道會稍微打開。學會這個動作，久站時腰就不容易過度前凸。',
+  steps:['仰躺、雙膝彎曲，腳掌踩地與髖同寬。','吐氣，肚臍往內收，把腰慢慢貼向地面，停 5 秒。','吸氣放鬆，回到自然弧度。'],
+  warn:'屁股不要離地，也不要憋氣。',tip:'吐氣時腰貼地，屁股不離地',prop:MAT,spot:[136,152],
+  A:P(LIE,{mid:[128,144]}),B:P(LIE,{mid:[128,160]})},
+ {seg:'暖身',name:'單膝抱胸',dose:'右、左各 25 秒',...H(['右腳','左腳'],25),
+  why:'溫和地把下背和臀部拉開，讓腰椎後側的空間變大。',
+  steps:['仰躺、雙膝彎曲。','雙手抱住一邊膝蓋，慢慢拉向胸口。','另一腳維持踩地，停住並正常呼吸。'],
+  warn:'膝蓋不舒服的話，改抱大腿後側。',tip:'膝蓋拉向胸口，另一腳踩穩',prop:MAT,spot:[150,150],
+  A:P(LIE,{}),B:P(LIE,{kn:[168,104],ft:[200,112],el:[118,138],ha:[165,112]})},
+ {seg:'暖身',name:'雙膝抱胸',dose:'30 秒',...H(['抱住停留'],30),
+  why:'讓整個下背微微彎曲放鬆，是狹窄型腰痛最舒服的姿勢之一。',
+  steps:['仰躺，先抱一腳，再抱另一腳。','雙手抱住兩邊膝蓋，輕輕拉向胸口。','下背貼地，可以小幅度左右搖一搖。'],
+  warn:'頭和肩膀放在地上，不要抬起來。',tip:'雙膝拉向胸口，下背貼地',prop:MAT,spot:[138,156],
+  A:P(LIE,{}),B:P(LIE,{hip:[150,155],kn:[166,102],ft:[198,108],kn2:[160,104],ft2:[192,112],el:[118,136],ha:[162,108]})},
+ // ── 放鬆伸展
+ {seg:'放鬆伸展',name:'仰躺 4 字伸展',dose:'右、左、右・每邊 30 秒',...H(['右邊','左邊','右邊'],30),
+  why:'放鬆臀部深層的梨狀肌，減少它對坐骨神經的壓迫。右邊比較痠，所以多做一組。',
+  steps:['仰躺，把一腳的腳踝跨到另一腳的膝蓋上，像數字 4。','雙手抱住下面那條大腿的後側，慢慢拉向胸口。','跨上去那一側的屁股有拉開的感覺就停住，正常呼吸。'],
+  warn:'只要有拉開的痠感就好，出現麻或刺痛就放鬆一點。',tip:'臀部有拉開的感覺就停住，保持呼吸',prop:MAT,spot:[154,146],
+  A:P(LIE,{kn:[176,126],ft:[194,110]}),B:P(LIE,{kn2:[166,98],ft2:[206,92],kn:[182,128],ft:[168,100],el:[120,140],ha:[160,112]})},
+ {seg:'放鬆伸展',name:'坐骨神經滑動',dose:'右、左各 8 下',...R(8,2,2,'伸直','彎回',['右腳','左腳']),
+  why:'讓坐骨神經在周圍組織裡來回滑動，減少沾黏和麻的感覺。這是滑動，不是用力拉。',
+  steps:['仰躺，雙手抱住一腳的大腿後側，大腿朝上。','慢慢把膝蓋伸直到大腿後側微微緊，就停。','再慢慢彎回來，來回像打節拍一樣輕鬆做。'],
+  warn:'不要伸到會麻。一出現麻或刺痛，就縮小幅度。',tip:'伸到微緊就回來，不要伸到麻',prop:MAT,spot:[158,130],
+  A:P(LIE,{kn:[158,104],ft:[204,110],el:[116,138],ha:[152,124]}),B:P(LIE,{kn:[158,104],ft:[170,56],el:[116,138],ha:[152,124]})},
+ {seg:'放鬆伸展',name:'腿後肌伸展',dose:'右、左各 25 秒',...H(['右腳','左腳'],25),
+  why:'大腿後側太緊會拉住骨盆，走路時腰的負擔就變大。',
+  steps:['仰躺，一腳抬起，雙手抱住大腿後側。','慢慢把腿伸直朝天花板，膝蓋可以微彎。','大腿後側有拉開的感覺就停住。'],
+  warn:'感覺應該在大腿後側。如果麻到小腿或腳，把腿放低一點。',tip:'大腿後側微緊就好，膝蓋可微彎',prop:MAT,spot:[166,126],
+  A:P(LIE,{}),B:P(LIE,{kn:[172,110],ft:[192,62],el:[118,136],ha:[162,126]})},
+ {seg:'放鬆伸展',name:'髖屈肌伸展',dose:'右、左各 35 秒',...H(['右膝在後','左膝在後'],35),
+  why:'大腿前側到骨盆的肌肉太緊，站著時會把腰往前拉成過度前凸，這正是久站會麻的原因之一。',
+  steps:['單膝跪地，前腳踩穩，膝下可墊毛巾。','肚子收緊、屁股夾緊，骨盆往前推一點。','後腳那側的大腿前側有拉開的感覺就停住。'],
+  warn:'上身保持直立，腰不要往後仰。站不穩就一手扶椅子。',tip:'屁股夾緊往前推，腰不要後仰',prop:MAT,spot:[146,130],
+  A:{head:[134,36],sh:[134,60],mid:[134,88],hip:[134,116],el:[146,88],ha:[136,110],kn:[128,160],ft:[84,162],kn2:[180,118],ft2:[188,164]},
+  B:{head:[150,40],sh:[150,64],mid:[150,92],hip:[150,120],el:[162,92],ha:[152,114],kn:[128,160],ft:[84,162],kn2:[196,122],ft2:[188,164]}},
+ // ── 核心穩定
+ {seg:'核心穩定',name:'腹橫肌啟動',dose:'6 下・每下停 8 秒',...R(6,8,4,'收小腹','放鬆'),
+  why:'腹橫肌像一條天然的護腰，先學會收緊它，後面每個動作才保護得到腰。',
+  steps:['仰躺、雙膝彎曲，手指放在骨盆內側。','吐氣，把肚臍輕輕往脊椎方向收，像拉上緊身褲的拉鍊。','維持收緊並正常呼吸 8 秒，再放鬆。'],
+  warn:'只用三成力就好。不要憋氣，也不要把腰壓扁。',tip:'肚臍往內收三成力，繼續呼吸',prop:MAT,spot:[134,150],
+  A:P(LIE,{mid:[128,148],el:[112,150],ha:[136,146]}),B:P(LIE,{mid:[128,158],el:[112,152],ha:[136,150]})},
+ {seg:'核心穩定',name:'桌面腳尖點地',dose:'左右交替共 12 下',...R(12,3,2,'點地','抬回'),
+  why:'腿在動、腰不動，練的是走路時最需要的骨盆控制。',
+  steps:['仰躺，雙腳抬起成桌面，大腿垂直、小腿平行地面。','收小腹，一腳慢慢往下，用腳尖輕點地面。','抬回原位，換另一腳。'],
+  warn:'腰全程貼著地面。腰會拱起來，就把腳點近一點。',tip:'腰貼地，腳尖輕點再回來',prop:MAT,spot:[136,150],
+  A:P(TT,{}),B:P(TT,{kn:[184,118],ft:[214,160]}),B2:P(TT,{kn2:[184,118],ft2:[214,160]})},
+ {seg:'核心穩定',name:'死蟲式',dose:'左右交替共 10 下',...R(10,3,3,'伸出去','收回'),
+  why:'對側手腳一起動、身體保持不動，訓練核心在走路時穩住脊椎。',
+  steps:['仰躺，雙手朝天花板伸直，雙腳抬成桌面。','收小腹，一手往頭頂、對側腳往前，慢慢伸出去。','收回來，換另一組手腳。'],
+  warn:'腰不可以離地。腳不用伸太低，腰一拱就是太低了。',tip:'對側手腳伸出，腰不離地',prop:MAT,spot:[136,150],
+  A:P(TT,{el:[78,128],ha:[80,100],el2:[74,128],ha2:[76,100]}),
+  B:P(TT,{el:[78,128],ha:[80,100],el2:[52,132],ha2:[30,140],kn:[196,138],ft:[240,146]}),
+  B2:P(TT,{el:[52,132],ha:[30,140],el2:[74,128],ha2:[76,100],kn2:[196,138],ft2:[240,146]})},
+ {seg:'核心穩定',name:'四足對側伸展',dose:'左右交替共 10 下・每下停 4 秒',...R(10,4,3,'伸直','收回'),
+  why:'練背部深層肌肉和臀部，同時要求骨盆不晃，對站立耐力很有幫助。',
+  steps:['四足跪姿，手在肩膀正下方，膝蓋在髖正下方。','收小腹，一手往前、對側腳往後，伸到與身體同高。','停 4 秒後收回，換另一組。'],
+  warn:'背打平，不要塌腰。腳只抬到與屁股同高，不要更高。',tip:'背打平不塌腰，腳不高過屁股',prop:MAT,spot:'hip',
+  A:P(QUAD,{}),
+  B:P(QUAD,{kn:[198,108],ft:[240,108],kn2:[160,160],ft2:[206,162],el2:[62,104],ha2:[36,102]}),
+  B2:P(QUAD,{kn2:[198,108],ft2:[240,108],el:[62,104],ha:[36,102],el2:[90,134],ha2:[90,160]})},
+ {seg:'核心穩定',name:'跪姿平板',dose:'3 組・每組 20 秒',...H(['第 1 組','第 2 組','第 3 組'],20,'休息',10),
+  why:'整圈核心一起出力，把脊椎固定在安全的位置。',
+  steps:['趴姿，用前臂和膝蓋撐地，手肘在肩膀正下方。','收小腹、屁股夾緊，從肩膀到膝蓋成一直線。','停 20 秒，膝蓋放下休息 10 秒。'],
+  warn:'屁股不要翹高，肚子也不要往下掉。腰會痠就提早休息。',tip:'肩到膝一直線，肚子不往下掉',prop:MAT,spot:[128,140],
+  A:{head:[62,128],sh:[84,138],mid:[122,150],hip:[160,152],el:[84,160],ha:[112,160],kn:[196,160],ft:[232,160]},
+  B:{head:[64,112],sh:[84,122],mid:[121,128],hip:[158,138],el:[84,160],ha:[112,160],kn:[196,160],ft:[216,128]}},
+ // ── 臀腿強化
+ {seg:'臀腿強化',name:'橋式',dose:'10 下・每下停 4 秒',...R(10,4,3,'抬起','放下'),
+  why:'練臀大肌和大腿後側。臀部有力，走路時骨盆才穩，腰的負擔就會變小。',
+  steps:['仰躺、雙膝彎曲，先做骨盆後傾把腰貼地。','吐氣，屁股夾緊，把骨盆抬到肩、髖、膝成一直線。','停 4 秒，再從上背到屁股慢慢放下。'],
+  warn:'不用抬太高，肚子不要往上頂，腰不要拱起來。',tip:'肩髖膝一直線，不要往上頂',prop:MAT,spot:'hip',
+  A:P(LIE,{}),B:P(LIE,{hip:[150,126],mid:[128,134]})},
+ {seg:'臀腿強化',name:'側躺蚌殼式',dose:'右、左各 12 下',...R(12,2,2,'打開','合起',['右腳在上','左腳在上']),
+  why:'練臀部外側的臀中肌。它沒力時，走路骨盆會左右晃，臀部和大腿外側容易痠。',
+  steps:['側躺，雙膝彎曲併攏，腳跟對齊屁股。','雙腳腳掌貼在一起，把上面的膝蓋像蚌殼一樣打開。','慢慢合起來。'],
+  warn:'骨盆不要跟著往後倒。打開的幅度小沒關係。',tip:'腳掌相貼，骨盆不往後倒',prop:MAT,spot:[152,144],
+  A:P(SIDE,{}),B:P(SIDE,{kn:[194,120],ft:[234,152]})},
+ {seg:'臀腿強化',name:'側躺抬腿',dose:'右、左各 10 下',...R(10,2,2,'抬起','放下',['右腳在上','左腳在上']),
+  why:'同樣練臀中肌，但腿伸直、力臂更長，更接近單腳站立時的出力方式。',
+  steps:['側躺，下面的腳可微彎幫忙穩住。','上面的腳伸直，腳尖朝前，慢慢往上抬約 30 公分。','慢慢放下，不要直接掉下來。'],
+  warn:'腳尖不要朝天花板，身體不要往後倒。',tip:'腳尖朝前，抬到約三十公分',prop:MAT,spot:[152,144],
+  A:P(SIDE,{kn:[196,150],ft:[242,150],kn2:[196,160],ft2:[240,162]}),B:P(SIDE,{kn:[194,134],ft:[238,116],kn2:[196,160],ft2:[240,162]})},
+ {seg:'臀腿強化',name:'椅子坐站',dose:'10 下',...R(10,3,3,'站起來','慢慢坐'),
+  why:'練大腿和臀部最實用的動作。腿有力，久站和走路時就不會全靠腰在撐。',
+  steps:['坐在椅子前半段，雙腳踩地與肩同寬。','身體微微前傾，腳跟用力踩地，站起來。','屁股往後找椅子，慢慢坐下。'],
+  warn:'膝蓋對準腳尖，不要往內夾。站直時腰不要往後仰。',tip:'腳跟踩地站起，慢慢坐回去',prop:SEAT,spot:'hip',
+  A:{head:[136,42],sh:[132,66],mid:[130,92],hip:[128,116],el:[150,86],ha:[168,80],kn:[172,118],ft:[172,166]},
+  B:{head:[168,36],sh:[168,60],mid:[168,86],hip:[168,112],el:[182,84],ha:[196,74],kn:[170,140],ft:[172,166]}},
+ {seg:'臀腿強化',name:'扶椅提踵',dose:'12 下',...R(12,2,2,'踮起','放下'),
+  why:'練小腿。小腿是走路時把身體往前推的主力，也幫忙把腿部的血液打回去。',
+  steps:['站在椅背旁，一手輕扶，雙腳與髖同寬。','慢慢踮起腳尖，停一下。','慢慢放下腳跟。'],
+  warn:'身體直上直下，不要往前倒。肚子微收，腰不要往後仰。',tip:'直上直下，慢慢放下',prop:CHAIR,spot:[150,152],
+  A:P(STAND,{}),B:{head:[150,27],sh:[150,53],mid:[150,79],hip:[150,105],el:[164,82],ha:[187,95],kn:[150,133],ft:[150,164]}},
+ {seg:'臀腿強化',name:'扶椅單腳站',dose:'右、左各 2 次・每次 20 秒',...H(['右腳站','左腳站','右腳站','左腳站'],20),
+  why:'練臀中肌和平衡感，這是站著和走路時撐住骨盆的主要肌肉。',
+  steps:['站在椅背旁，一手輕扶椅背，肚子微收。','一腳離地、膝蓋微彎抬起，另一腳站穩。','骨盆保持水平，不要歪向一邊，停 20 秒後換腳。'],
+  warn:'一定要扶穩。站的那腳膝蓋不要鎖死，腰不要往後仰。',tip:'骨盆保持水平，手輕扶椅背',prop:CHAIR,spot:[150,116],
+  A:P(STAND,{}),B:P(STAND,{kn:[174,128],ft:[166,154],kn2:[150,141],ft2:[150,166]})},
+ // ── 收操
+ {seg:'收操',name:'嬰兒式',dose:'45 秒',...H(['停留放鬆'],45),
+  why:'整條脊椎微微彎曲，腰椎後側的空間最大，剛練完的肌肉也順便拉開。',
+  steps:['從四足跪姿開始，雙膝微微分開。','屁股慢慢往後坐向腳跟，雙手往前伸。','額頭輕放地面或毛巾上，慢慢呼吸。'],
+  warn:'膝蓋不舒服，就在屁股和腳跟之間夾一個枕頭。',tip:'屁股坐向腳跟，額頭放下',prop:MAT,spot:[186,124],
+  A:P(QUAD,{kn:[168,160],ft:[228,162]}),
+  B:{head:[100,152],sh:[122,146],mid:[160,126],hip:[204,140],el:[94,160],ha:[62,162],kn:[166,160],ft:[228,162]}},
+ {seg:'收操',name:'貓式拱背',dose:'8 下・每下停 4 秒',...R(8,4,3,'拱背','回正'),
+  why:'主動把腰背拱圓，活動每一節腰椎，動作方向對狹窄型的腰最友善。',
+  steps:['四足跪姿，背先打平。','吐氣，肚臍往上收，把背拱圓，頭自然垂下。','吸氣，慢慢回到背打平的位置。'],
+  warn:'回正時只回到背打平，不要再往下塌腰。',tip:'吐氣拱背，回到打平就好',prop:MAT,spot:[125,96],
+  A:P(QUAD,{}),B:P(QUAD,{mid:[125,78],head:[72,124]})},
+ {seg:'收操',name:'雙膝左右擺',dose:'左右交替共 10 下',...R(10,3,2,'倒向一邊','回中間'),
+  why:'輕輕旋轉下背和骨盆，把練完的緊繃感鬆開。',
+  steps:['仰躺、雙膝彎曲併攏，雙手打開放兩側。','雙膝一起慢慢倒向一邊，倒到舒服的角度。','回到中間，再倒向另一邊。'],
+  warn:'肩膀留在地上。幅度不用大，不要硬壓到地。',tip:'雙膝併攏慢慢倒，肩膀不離地',prop:MAT,spot:[142,152],
+  A:P(LIE,{kn2:[194,113],ft2:[224,160]}),B:P(LIE,{kn:[190,138],ft:[226,162],kn2:[186,142],ft2:[222,163]}),B2:P(LIE,{kn:[192,128],ft:[224,158],kn2:[190,124],ft2:[222,156]})},
+ {seg:'收操',name:'放鬆呼吸',dose:'45 秒',...H(['慢慢呼吸'],45),
+  why:'小腿放在椅子上，髖和膝各彎 90 度，是讓腰椎和神經最放鬆的休息姿勢。平常站久麻了也可以這樣躺。',
+  steps:['仰躺，把兩隻小腿放到椅面上。','雙手放在肚子上，全身放鬆。','用腹式呼吸，吐氣比吸氣長一點。'],
+  warn:'起身時先翻到側邊，用手撐起來，不要直接仰臥起坐。',tip:'小腿放椅子上，全身放鬆',prop:REST,spot:[136,154],
+  A:P(LIE,{mid:[118,158],el:[108,150],ha:[128,144],kn:[176,112],ft:[228,114],kn2:[172,114],ft2:[224,116]}),
+  B:P(LIE,{mid:[118,146],el:[108,148],ha:[128,140],kn:[176,112],ft:[228,114],kn2:[172,114],ft2:[224,116]})}
+];
+
+const $=id=>document.getElementById(id);
+function figHTML(i){const e=EX[i];return `<svg class="fig" viewBox="20 20 240 160" data-i="${i}" role="img" aria-label="${e.name}示意圖">${e.prop}<path class="far" data-k="leg2"/><path class="far" data-k="arm2"/><path class="torso" data-k="torso"/><circle class="head" r="13"/><path class="near" data-k="leg"/><path class="near" data-k="arm"/><circle class="spot" r="14"/></svg>`}
+function setPose(svg,t,alt){
+  const e=EX[+svg.dataset.i],T=alt&&e.B2?e.B2:e.B,g=(o,k)=>o[k]||o[k.replace('2','')];
+  const j=k=>{const a=g(e.A,k),b=g(T,k);return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
+  const d=(k,s)=>svg.querySelector(`[data-k=${k}]`).setAttribute('d',s);
+  const sh=j('sh'),hip=j('hip'),h=j('head');
+  d('torso',`M${sh}Q${j('mid')} ${hip}`);
+  d('leg',`M${hip}L${j('kn')}L${j('ft')}`);d('leg2',`M${hip}L${j('kn2')}L${j('ft2')}`);
+  d('arm',`M${sh}L${j('el')}L${j('ha')}`);d('arm2',`M${sh}L${j('el2')}L${j('ha2')}`);
+  const hc=svg.querySelector('.head');hc.setAttribute('cx',h[0]);hc.setAttribute('cy',h[1]);
+  const sp=typeof e.spot==='string'?j(e.spot):e.spot,sc=svg.querySelector('.spot');sc.setAttribute('cx',sp[0]);sc.setAttribute('cy',sp[1]);
+}
+
+// 每個動作展開成一串階段（準備 → 出力／放鬆 … 或 停留／換邊 …）
+function build(e){
+  const p=[{label:'準備',s:8,t:0}];
+  if(e.mode==='reps')(e.sides||['']).forEach((sd,si)=>{
+    if(si)p.push({label:'換邊',s:5,t:0,sub:'接著：'+sd});
+    for(let i=1;i<=e.reps;i++){const sub=(sd?sd+'・':'')+`第 ${i} / ${e.reps} 下`,alt=(i-1)%2;
+      p.push({label:e.cueHold,s:e.hold,t:1,sub,hold:1,alt});p.push({label:e.cueRest,s:e.rest,t:0,sub,alt})}});
+  else e.sides.forEach((sd,i)=>{
+    if(i)p.push({label:e.gap||'換邊',s:e.gapS||5,t:0,sub:'接著：'+sd});
+    p.push({label:sd,s:e.sec,t:1,sub:e.sides.length>1?`第 ${i+1} / ${e.sides.length} 組`:'',hold:1,long:1})});
+  return p;
+}
+const ALL=EX.map(build),secs=p=>p.reduce((a,x)=>a+x.s,0),TOTAL=ALL.reduce((a,p)=>a+secs(p),0);
+const SEGS=[...new Set(EX.map(e=>e.seg))];
+const segMin=s=>Math.round(EX.reduce((a,e,i)=>a+(e.seg===s?secs(ALL[i]):0),0)/60);
+
+// 首頁：段落與動作列表
+$('total').textContent=`全程約 ${Math.round(TOTAL/60)} 分鐘，共 ${EX.length} 個動作。`;
+$('segs').innerHTML=SEGS.map(s=>`<div style="flex:${segMin(s)}"><b>${segMin(s)} 分</b>${s}</div>`).join('');
+$('cards').innerHTML=SEGS.map(s=>`<section><div class="seg-h"><h2>${s}</h2><span>約 ${segMin(s)} 分鐘</span></div><div class="list">${
+  EX.map((e,i)=>e.seg!==s?'':`<details data-i="${i}"><summary><b>${e.name}</b><span>${e.dose}</span></summary><div class="body">
+  ${figHTML(i)}<div class="legend"><i></i>紅點是出力或伸展的部位</div>
+  <div><h3>怎麼做</h3><ol>${e.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+  <div><h3>為什麼做</h3><p class="why">${e.why}</p></div>
+  <p class="warn"><b>注意：</b>${e.warn}</p>
+  <button class="from" data-from="${i}">從這個動作開始</button></div></details>`).join('')}</div></section>`).join('');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('#cards .fig').forEach(s=>setPose(s,1,0));
+
+const st={ei:0,pi:0,left:0,run:false,open:false,cur:0,alt:0,voice:true};
+let pfig=null,actx=null,zhVoice=null;
+
+// 聲音：語音用瀏覽器內建的文字轉語音，提示音用 WebAudio；兩者都必須在點擊當下啟動
+function pickVoice(){try{const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null;
+  $('novoice').style.display=v.length&&!zhVoice?'block':'none'}catch(_){}}
+if('speechSynthesis'in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(_){}}else $('novoice').style.display='block';
+function speak(t){if(!st.voice||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';if(zhVoice)u.voice=zhVoice;u.rate=.95;speechSynthesis.speak(u)}catch(_){}}
+function hush(){try{speechSynthesis.cancel()}catch(_){}}
+function unlock(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(_){}}
+function beep(f){if(!st.voice)return;try{unlock();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.14)}catch(_){}}
+let wl=null;async function wake(on){try{if(on&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){wl.release();wl=null}}catch(_){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st.run)wake(true)});
+
+function loadEx(i){st.ei=i;st.pi=0;st.left=ALL[i][0].s*1000;st.cur=0;st.alt=0;
+  const e=EX[i];$('pname').textContent=e.name;$('ptip').textContent=e.tip;$('pfig').innerHTML=figHTML(i);pfig=$('pfig').firstChild;
+  $('pcount').textContent=`${i+1} / ${EX.length}・${e.seg}`;$('pnext').textContent=i<EX.length-1?'下一個：'+EX[i+1].name:'這是最後一個動作';enter(true)}
+function enter(first){const e=EX[st.ei],ph=ALL[st.ei][st.pi];if(ph.alt!==undefined)st.alt=ph.alt;
+  $('pcue').textContent=ph.label;$('psub').textContent=ph.sub||e.dose;$('ring').classList.toggle('hold',!!ph.hold);
+  if(st.run){if(!first)beep(ph.hold?880:520);speak(first?`${e.name}。${e.tip}`:ph.label)}paint()}
+function paint(){const ph=ALL[st.ei][st.pi];
+  $('psec').textContent=Math.max(0,Math.ceil(st.left/1000));
+  $('arc').setAttribute('stroke-dashoffset',326.7*(1-st.left/(ph.s*1000)));
+  let done=0;for(let i=0;i<st.ei;i++)done+=secs(ALL[i]);for(let k=0;k<st.pi;k++)done+=ALL[st.ei][k].s;done+=ph.s-st.left/1000;
+  $('pbar').style.width=(100*done/TOTAL)+'%';
+  $('pp').textContent=st.run?'暫停':'繼續'}
+function advance(){const p=ALL[st.ei];
+  if(st.pi<p.length-1){st.pi++;st.left=p[st.pi].s*1000;enter(false)}
+  else if(st.ei<EX.length-1){beep(520);loadEx(st.ei+1)}else finish()}
+const today=()=>new Date().toLocaleDateString('sv');
+function readLog(){try{return JSON.parse(localStorage.getItem('yaotui-log')||'[]')}catch(_){return[]}}
+function streak(l){const set=new Set(l);let n=0;const d=new Date();if(!set.has(d.toLocaleDateString('sv')))d.setDate(d.getDate()-1);
+  while(set.has(d.toLocaleDateString('sv'))){n++;d.setDate(d.getDate()-1)}return n}
+function showLog(){const l=readLog();$('log').textContent=l.length?`已完成 ${l.length} 次・連續 ${streak(l)} 天・最近一次 ${l[l.length-1]}`:''}
+function finish(){st.run=false;wake(false);$('player').classList.add('fin');$('pbar').style.width='100%';
+  const l=readLog();l.push(today());try{localStorage.setItem('yaotui-log',JSON.stringify(l))}catch(_){}
+  $('donemsg').textContent=`這是你完成的第 ${l.length} 次，已連續 ${streak(l)} 天。先翻到側邊再慢慢起身，喝點水。`;
+  beep(990);speak('做完了，辛苦了');showLog()}
+function openP(i,go){unlock();st.open=true;st.run=!!go;$('player').classList.remove('fin');$('player').classList.add('on');
+  if(go){beep(880);wake(true)}loadEx(i||0)}
+function closeP(){st.open=false;st.run=false;wake(false);hush();$('player').classList.remove('on')}
+
+$('start').onclick=()=>openP(0,true);
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-from]');if(b)openP(+b.dataset.from,true)});
+$('pp').onclick=()=>{unlock();st.run=!st.run;wake(st.run);if(st.run)speak(ALL[st.ei][st.pi].label);else hush();paint()};
+$('next').onclick=()=>{unlock();if(st.ei<EX.length-1)loadEx(st.ei+1);else finish()};
+$('prev').onclick=()=>{unlock();loadEx(Math.max(0,st.ei-1))};
+$('quit').onclick=closeP;$('back').onclick=closeP;
+$('voice').onclick=()=>{st.voice=!st.voice;$('voice').textContent='聲音 '+(st.voice?'開':'關');$('voice').setAttribute('aria-pressed',st.voice);if(st.voice){unlock();beep(880)}else hush()};
+
+let last=performance.now();
+setInterval(()=>{const now=performance.now(),dt=Math.min(1000,now-last);last=now;if(!st.open||!st.run)return;
+  const ph=ALL[st.ei][st.pi],before=Math.ceil(st.left/1000);st.left-=dt;const after=Math.ceil(st.left/1000);
+  if(after<before&&after>0&&after<=3&&ph.long&&ph.s>=10)beep(660);
+  if(st.left<=0)advance();else paint()},100);
+
+(function frame(ts){
+  const wave=(1-Math.cos(ts/1500))/2,walt=Math.floor(ts/(Math.PI*3000))%2;
+  if(!still&&!st.open)document.querySelectorAll('#cards details[open] .fig').forEach(s=>setPose(s,wave,walt));
+  if(st.open&&pfig){const ph=ALL[st.ei][st.pi];let tg=ph.t;
+    if(ph.long&&!still)tg=1-.05*(1+Math.sin(ts/900));
+    st.cur=still?tg:st.cur+(tg-st.cur)*.07;setPose(pfig,st.cur,st.alt)}
+  requestAnimationFrame(frame)})(0);
+showLog();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
